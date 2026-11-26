@@ -251,6 +251,34 @@ https://api.telegram.org/bot<ТВОЙ_ТОКЕН>/sendMessage
 
 ## 9. Как опубликовать сайт на GitHub (бесплатно, без карт и оплаты)
 
+### Твои адреса (логин `solnushka1984-debug`)
+
+* Реппозиторий (где лежат файлы): **https://github.com/solnushka1984-debug/teplyy-hleb**
+* Сайт после публикации (когда включишь Pages): **https://solnushka1984-debug.github.io/teplyy-hleb/**
+* Страница создания репозитория с уже вписанным именем:
+  **https://github.com/new?name=teplyy-hleb&visibility=public**
+
+Дальше в инструкциях вместо «ТВОЙ_ЛОГИН» подставляй `solnushka1984-debug`.
+
+### Что уже сделано за тебя (26.11.2026)
+
+* Установлен **Git** 2.56.1 (командой `winget install --id Git.Git -e --source winget`).
+* В папке сайта создан репозиторий: есть папка `.git`, ветка называется **main**, адрес
+  «origin» уже прописан на `https://github.com/solnushka1984-debug/teplyy-hleb.git`.
+* Сделан первый снимок файлов — коммит `dd0da01`, в нём 20 файлов.
+* Добавлены `.gitignore`, `.nojekyll` и `.gitattributes` (последний нужен, чтобы Git
+  не менял переносы строк в файлах сайта).
+* Автор снимка записан служебно: `teplyy-hleb-site <teplyy-hleb@users.noreply.github.com>`.
+  Это видно в истории коммитов, поэтому поменяй на своё (выполняется в PowerShell):
+  ```powershell
+  cd $env:USERPROFILE\Documents\teplyy-hleb
+  & "C:\Program Files\Git\cmd\git.exe" config user.name "Твоё имя"
+  & "C:\Program Files\Git\cmd\git.exe" config user.email "твой@email.ru"
+  ```
+
+**Осталось три вещи:** создать пустой репозиторий на github.com (шаг 2), вставить его адрес
+в `publish-github.bat` (шаг 3) и включить Pages (шаг 4).
+
 **Слова, которые встретятся:** **репозиторий** — папка проекта на github.com с историей изменений;
 **commit** — сохранённый «снимок» файлов; **push** — загрузка снимка на GitHub;
 **GitHub Pages** — бесплатная публикация готового сайта по адресу
@@ -279,24 +307,17 @@ https://api.telegram.org/bot<ТВОЙ_ТОКЕН>/sendMessage
 3. Дальше правки придётся загружать так же заново — неудобно.
 
 **Способ Б. Через Git (потом обновление сайта одной командой). Рекомендуется.**
-1. Установи Git. Открой PowerShell (Пуск → «PowerShell») и выполни:
-   ```powershell
-   winget install --id Git.Git -e --source winget
-   ```
-   (можно и иначе: скачать с https://git-scm.com/download/win и везде жать Next)
-   Потом **закрой и снова открой** PowerShell — Windows обновляет список программ не сразу.
-2. Если сайт ещё не опубликован способом А — просто дважды щёлкни **`publish-github.bat`**
-   в папке сайта. Он сам: создаст репозиторий на компьютере (git init), спросит имя и e-mail,
-   сделает снимок файлов (commit), попросит вставить адрес вида
-   `https://github.com/ТВОЙ_ЛОГИН/teplyy-hleb.git` и загрузит всё (push).
-3. Хочешь руками — те же команды по очереди:
+1. Git уже установлен, репозиторий на компьютере создан и первый снимок сделан — ничего
+   из этого повторно не нужно.
+2. Дважды щёлкни **`publish-github.bat`** в папке сайта. Он спросит адрес репозитория —
+   вставь его из строки браузера, вида `https://github.com/ТВОЙ_ЛОГИН/teplyy-hleb.git`.
+   Дальше Git сам откроет окно браузера «Sign in to GitHub»: войди, нажми **Authorize**,
+   закрой окно — файлы поедут наверх (push). Пароль и токены вводить не нужно.
+3. Хочешь руками — открой PowerShell и выполни две команды (всё остальное уже готово):
    ```powershell
    cd $env:USERPROFILE\Documents\teplyy-hleb
-   git init -b main
-   git add -A
-   git commit -m "Sayt-vezitka"
-   git remote add origin https://github.com/ТВОЙ_ЛОГИН/teplyy-hleb.git
-   git push -u origin main
+   & "C:\Program Files\Git\cmd\git.exe" remote add origin https://github.com/ТВОЙ_ЛОГИН/teplyy-hleb.git
+   & "C:\Program Files\Git\cmd\git.exe" push -u origin main
    ```
 
 **Просит Password?** С осени 2021 GitHub не принимает обычный пароль от аккаунта для push.
