@@ -251,21 +251,31 @@ https://api.telegram.org/bot<ТВОЙ_ТОКЕН>/sendMessage
 
 ## 9. Как опубликовать сайт на GitHub (бесплатно, без карт и оплаты)
 
-### Твои адреса (логин `solnushka1984-debug`)
+### ✅ Сайт опубликован (26.11.2026)
 
-* Реппозиторий (где лежат файлы): **https://github.com/solnushka1984-debug/teplyy-hleb**
-* Сайт после публикации (когда включишь Pages): **https://solnushka1984-debug.github.io/teplyy-hleb/**
-* Страница создания репозитория с уже вписанным именем:
-  **https://github.com/new?name=teplyy-hleb&visibility=public**
+* **Адрес сайта для клиентов:** https://solnushka1984-debug.github.io/teplyy-hleb/
+* Репозиторий (где лежат файлы): https://github.com/solnushka1984-debug/teplyy-hleb
+* Страница публикации (Pages): https://github.com/solnushka1984-debug/teplyy-hleb/settings/pages
+  — там уже выбрано `main / (root)`
+* Внутренняя страница заявок: https://solnushka1984-debug.github.io/teplyy-hleb/zayavki.html
+  (она доступна всем, кто знает ссылку — не рассылай её клиентам)
 
 Дальше в инструкциях вместо «ТВОЙ_ЛОГИН» подставляй `solnushka1984-debug`.
+
+### Как обновлять сайт после правок
+
+1. Поменял тексты или цены в `js/data.js` → сохранил (Ctrl+S).
+2. Дважды щёлкнул `publish-github.bat` → он сам сделает снимок (commit) и загрузку (push).
+   В этот раз ничего вставлять не нужно: адрес репозитория уже прописан.
+3. Подождать 1–2 минуты, открыть адрес сайта и нажать Ctrl+F5 (сбросить кэш браузера).
 
 ### Что уже сделано за тебя (26.11.2026)
 
 * Установлен **Git** 2.56.1 (командой `winget install --id Git.Git -e --source winget`).
 * В папке сайта создан репозиторий: есть папка `.git`, ветка называется **main**, адрес
   «origin» уже прописан на `https://github.com/solnushka1984-debug/teplyy-hleb.git`.
-* Сделан первый снимок файлов — коммит `dd0da01`, в нём 20 файлов.
+* Сделано два снимка файлов и оба загружены на GitHub: `dd0da01` (20 файлов) и `ab5f7ff`
+  (это README). Ветка `main` связана с `origin/main` — можно только `push`, ничего не теряется.
 * Добавлены `.gitignore`, `.nojekyll` и `.gitattributes` (последний нужен, чтобы Git
   не менял переносы строк в файлах сайта).
 * Автор снимка записан служебно: `teplyy-hleb-site <teplyy-hleb@users.noreply.github.com>`.
@@ -276,8 +286,8 @@ https://api.telegram.org/bot<ТВОЙ_ТОКЕН>/sendMessage
   & "C:\Program Files\Git\cmd\git.exe" config user.email "твой@email.ru"
   ```
 
-**Осталось три вещи:** создать пустой репозиторий на github.com (шаг 2), вставить его адрес
-в `publish-github.bat` (шаг 3) и включить Pages (шаг 4).
+**Публикация завершена.** Ниже — полный текст шагов: пригодится, если будешь заводить
+второй сайт или восстанавливать этот после переустановки Windows.
 
 **Слова, которые встретятся:** **репозиторий** — папка проекта на github.com с историей изменений;
 **commit** — сохранённый «снимок» файлов; **push** — загрузка снимка на GitHub;
