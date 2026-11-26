@@ -1,0 +1,7 @@
+# Git не должен менять переносы строк в файлах сайта
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.webp binary

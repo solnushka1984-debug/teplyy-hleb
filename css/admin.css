@@ -1,0 +1,30 @@
+/* Оформление страницы "Заявки" (обычные правки не нужны) */
+
+.admin__back{ margin:0 0 18px; }
+.admin__title{ font-size:clamp(1.8rem, 7vw, 2.6rem); }
+.admin__count{ color:var(--muted); margin:0 0 18px; }
+.admin__warning{
+  background:#FBEBD6; border:2px solid #E2B67E; border-radius:14px;
+  padding:14px 16px; color:#7A4A1D; margin:0 0 18px;
+}
+.admin__actions{ display:flex; flex-wrap:wrap; gap:12px; margin:0 0 24px; }
+.btn--danger{ background:transparent; color:#963225; border-color:#D39B90; }
+.btn--danger:hover{ background:#F8E4E0; }
+.btn[disabled]{ opacity:.6; }
+
+.table-wrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.table{
+  border-collapse:collapse; width:100%; min-width:900px;
+  background:var(--card); border:2px solid var(--line); border-radius:var(--radius);
+  font-size:1.0625rem;
+}
+.table th, .table td{ padding:12px 14px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+.table th{ color:var(--choco); font-weight:800; background:var(--paper-alt); white-space:nowrap; }
+.table tr:last-child td{ border-bottom:0; }
+.del{
+  font:inherit; font-size:1rem; min-height:44px; padding:8px 14px;
+  background:transparent; border:2px solid #D39B90; border-radius:10px;
+  color:#963225; cursor:pointer;
+}
+.del:hover{ background:#F8E4E0; }
+.admin__empty{ font-size:1.125rem; color:var(--muted); }

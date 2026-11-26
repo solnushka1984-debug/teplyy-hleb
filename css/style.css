@@ -1,0 +1,312 @@
+/* =====================================================================
+   ОФОРМЛЕНИЕ (CSS - это про цвета, размеры букв и вид на телефоне).
+   Тексты и цены здесь менять не нужно - они в js/data.js
+   ================================================================== */
+
+/* ---------- ЦВЕТА: тёплая палитра (бежевый + коричневый) ---------- */
+:root{
+  --paper:      #FBF4E7;  /* фон страницы, светлый бежевый   */
+  --paper-alt:  #F3E5CD;  /* фон чередующихся блоков          */
+  --card:       #FFFDF7;  /* фон карточек и полей формы      */
+  --crust:      #B4713A;  /* основной коричневый (корочка)   */
+  --crust-dark: #8B5326;  /* тёмный коричневый для надписей  */
+  --choco:      #4A2E1B;  /* самый тёмный, для текста заголовков */
+  --text:       #3B2A1B;  /* обычный текст                   */
+  --muted:      #6E5236;  /* второстепенный текст            */
+  --line:       #E3CFA9;  /* рамки и разделители             */
+  --ok:         #2F6B3E;  /* зелёный для сообщения «Спасибо» */
+  --tg:         #1E88C7;  /* кнопка Telegram                 */
+  --wa:         #1FA855;  /* кнопка WhatsApp                 */
+  --tap: 56px;            /* минимальная высота кнопки "под палец" */
+  --radius: 18px;
+}
+
+*{ box-sizing: border-box; }
+
+/* атрибут hidden должен работать всегда, даже если у элемента задан display */
+[hidden]{ display:none !important; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--text);
+  /* системный шрифт телефона - крупные и читаемые буквы, ничего качать не надо */
+  font-family:-apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size:1.125rem;          /* 18px - крупнее, чем по умолчанию */
+  line-height:1.65;
+  -webkit-text-size-adjust:100%;
+}
+
+.wrap{ width:100%; max-width:1080px; margin:0 auto; padding:0 20px; }
+.wrap--narrow{ max-width:720px; }
+
+/* ---------- ЗАГОЛОВКИ ---------- */
+h1,h2,h3{ color:var(--choco); line-height:1.2; margin:0 0 .5em; font-weight:800; }
+h1{ font-size:clamp(2.4rem, 10vw, 4.2rem); letter-spacing:-.01em; }
+h2{ font-size:clamp(1.7rem, 6vw, 2.4rem); }
+h3{ font-size:1.25rem; }
+
+.section{ padding:56px 0; }
+.section--alt{ background:var(--paper-alt); }
+.section__title{ margin-bottom:28px; }
+.section__hint{ color:var(--muted); font-size:1rem; margin-top:24px; }
+
+/* ---------- 1. ПЕРВЫЙ ЭКРАН ---------- */
+.hero{
+  min-height:88svh;
+  display:flex; align-items:center;
+  padding:64px 0 56px;
+  background:
+    radial-gradient(120% 80% at 15% 0%, #FCEFD8 0%, rgba(252,239,216,0) 60%),
+    linear-gradient(180deg, #F6E6C8 0%, var(--paper) 100%);
+  border-bottom:2px solid var(--line);
+  text-align:center;
+}
+.hero__place{
+  margin:0 0 12px; font-size:1.0625rem; font-weight:700;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--crust-dark);
+}
+.hero__brand{ margin-bottom:8px; }
+.hero__tagline{
+  margin:0 auto 32px; max-width:22ch;
+  font-size:clamp(1.25rem, 5vw, 1.75rem); color:var(--crust-dark); font-weight:600;
+}
+.hero__actions{
+  display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-bottom:20px;
+}
+.hero__note{ margin:0; color:var(--muted); font-size:1rem; }
+
+/* ---------- КНОПКИ ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:var(--tap); padding:14px 30px;
+  border:2px solid transparent; border-radius:999px;
+  font:inherit; font-weight:700; font-size:1.125rem;
+  text-decoration:none; cursor:pointer; text-align:center;
+  transition:background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.btn--big{ background:var(--crust); color:#fff; font-size:1.3rem; padding:16px 40px; }
+.btn--big:hover{ background:var(--crust-dark); }
+.btn--ghost{ background:transparent; color:var(--choco); border-color:var(--crust); }
+.btn--ghost:hover{ background:#F0DEC0; }
+.btn--full{ width:100%; }
+.btn--tg{ background:var(--tg); color:#fff; }
+.btn--tg:hover{ background:#166FA3; }
+.btn--wa{ background:var(--wa); color:#fff; }
+.btn--wa:hover{ background:#168543; }
+.btn[disabled]{ background:#D8C6A9; color:#8A7A64; cursor:not-allowed; border-color:transparent; }
+.btn[disabled]:hover{ background:#D8C6A9; }
+
+.textlink{ color:var(--crust-dark); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.link{ color:var(--crust-dark); font-weight:700; }
+
+/* ---------- 2. КАРТОЧКИ ТОВАРОВ ---------- */
+.cards{
+  display:grid; gap:20px;
+  grid-template-columns:repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+}
+.card{
+  background:var(--card); border:2px solid var(--line); border-radius:var(--radius);
+  overflow:hidden; display:flex; flex-direction:column;
+}
+.card__pic{ display:block; width:100%; aspect-ratio:3/2; background:#F2E3C6; }
+.card__pic svg{ display:block; width:100%; height:100%; }
+.card__pic img{ display:block; width:100%; height:100%; object-fit:cover; }
+.card__body{ padding:18px 18px 20px; display:flex; flex-direction:column; gap:8px; flex:1; }
+.card__name{ font-size:1.25rem; font-weight:800; color:var(--choco); margin:0; }
+.card__desc{ margin:0; color:var(--muted); font-size:1.0625rem; flex:1; }
+.card__price{ margin:0; font-size:1.35rem; font-weight:800; color:var(--crust-dark); }
+
+/* ---------- 3. ШАГИ ---------- */
+.steps{ list-style:none; counter-reset:step; margin:0; padding:0; display:grid; gap:18px; }
+.step{
+  background:var(--card); border:2px solid var(--line); border-radius:var(--radius);
+  padding:20px 20px 20px 78px; position:relative; font-size:1.125rem;
+}
+.step::before{
+  counter-increment:step; content:counter(step);
+  position:absolute; left:18px; top:18px;
+  width:44px; height:44px; border-radius:50%;
+  background:var(--crust); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.35rem; font-weight:800;
+}
+
+/* ---------- 4. О НАС ---------- */
+.about p{ margin:0 0 16px; font-size:1.2rem; }
+.about p:last-child{ margin-bottom:0; }
+
+/* ---------- 5. КОНТАКТЫ ---------- */
+.contacts{ display:grid; gap:20px; grid-template-columns:repeat(auto-fit, minmax(min(100%,300px),1fr)); }
+.contacts__box{
+  background:var(--card); border:2px solid var(--line);
+  border-radius:var(--radius); padding:22px;
+}
+.contacts__head{ margin-bottom:14px; }
+.contacts__line{ margin:0 0 12px; font-size:1.125rem; }
+.contacts__key{ display:block; color:var(--muted); font-size:1rem; }
+.contacts__messenger-title{ margin:20px 0 10px; font-weight:800; color:var(--choco); }
+.hours{ list-style:none; margin:0 0 6px; padding:0; }
+.hours li{
+  display:flex; justify-content:space-between; gap:14px;
+  padding:9px 0; border-bottom:1px dashed var(--line); font-size:1.125rem;
+}
+.hours li:last-child{ border-bottom:0; }
+.hours .hours__time{ font-weight:800; color:var(--choco); white-space:nowrap; }
+.messengers{ display:grid; gap:12px; }
+
+/* ---------- 6-7. ФОРМА ---------- */
+.form{ background:var(--card); border:2px solid var(--line); border-radius:var(--radius); padding:24px; }
+.form__subtitle{ margin:0 0 22px; color:var(--muted); font-size:1.125rem; }
+.field{ display:block; margin-bottom:20px; }
+.field__label{ display:block; font-weight:800; color:var(--choco); margin-bottom:8px; font-size:1.125rem; }
+.field__input{
+  width:100%; min-height:var(--tap); padding:12px 16px;
+  font:inherit; font-size:1.125rem; color:var(--text);
+  background:var(--paper); color-scheme:light;
+  border:2px solid var(--line); border-radius:14px;
+}
+.field__input:focus{ border-color:var(--crust); background:#fff; outline:none; }
+.field__error{ display:block; min-height:1.2em; margin-top:6px; color:#A4382A; font-size:1rem; font-weight:600; }
+
+.consent{ display:flex; align-items:flex-start; gap:14px; margin:4px 0 8px; cursor:pointer; }
+.consent__box{ width:32px; height:32px; margin:0; flex:none; accent-color:var(--crust); cursor:pointer; }
+.consent__text{ font-size:1.125rem; font-weight:700; color:var(--choco); }
+.consent__hint{ margin:0 0 20px; color:var(--muted); font-size:1rem; }
+
+.success{
+  background:#EDF6EC; border:2px solid #BFD8BF; border-radius:var(--radius);
+  padding:26px; text-align:center;
+}
+.success__main{ margin:0 0 8px; font-size:1.5rem; font-weight:800; color:var(--ok); }
+.success__note{ margin:0 0 16px; color:var(--muted); }
+.success .btn{ margin-top:18px; }
+
+/* ---------- ПОДВАЛ ---------- */
+.footer{ background:var(--choco); color:#EBD9BF; padding:32px 0 40px; }
+.footer__req{ margin:0 0 14px; font-size:.9375rem; line-height:1.6; color:#D9C3A4; overflow-wrap:anywhere; }
+.footer__links{ display:flex; flex-wrap:wrap; gap:20px; margin:0 0 14px; }
+.footer .textlink{ color:#F6E1BE; }
+.footer__copy{ margin:0; font-size:.9375rem; color:#B89B78; }
+
+.noscript{ padding:20px; text-align:center; background:#F7DFC6; color:#7A3A1D; font-weight:700; }
+
+/* ---------- РАМКИ ДЛЯ КЛАВИАТУРЫ / ПОЯВЛЕНИЕ ---------- */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, label:focus-within{
+  outline:3px solid var(--crust-dark); outline-offset:3px; border-radius:8px;
+}
+
+/* ---------- КАРТОЧКИ: список SKU (артикулов) ---------- */
+.skus{ display:block; margin-top:8px; padding-top:12px; border-top:1px dashed var(--line); }
+.skus__label{ display:block; font-size:.9375rem; color:var(--muted); margin-bottom:8px; }
+.skus__list{ list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+.sku{
+  display:grid; grid-template-columns:1fr auto auto; align-items:center;
+  gap:4px 10px; width:100%; min-height:52px; padding:8px 12px;
+  font:inherit; text-align:left; cursor:pointer;
+  background:var(--paper); color:var(--choco);
+  border:2px solid var(--line); border-radius:14px;
+}
+.sku:hover{ border-color:var(--crust); background:#fff; }
+.sku__title{ grid-column:1; font-size:1.0625rem; }
+.sku__price{ grid-column:2; font-weight:800; white-space:nowrap; }
+.sku__add{
+  grid-column:3; min-width:40px; text-align:center;
+  font-weight:800; font-size:1.125rem; color:var(--crust-dark);
+}
+.sku--in{ border-color:var(--crust); background:#F7EBD6; }
+.sku--in .sku__add{ color:var(--ok); }
+
+/* ---------- ФОРМА: выбор позиции и количества ---------- */
+.picker{ display:grid; gap:16px; grid-template-columns:1fr; margin-bottom:16px; }
+.picker__part{ display:block; }
+.field--other{ margin:2px 0 16px; }
+.qty{ display:flex; align-items:center; gap:8px; }
+.qty__btn{
+  width:52px; height:52px; flex:none; font-size:1.5rem; line-height:1;
+  background:var(--paper); color:var(--choco);
+  border:2px solid var(--line); border-radius:14px; cursor:pointer;
+}
+.qty__btn:hover{ border-color:var(--crust); background:#fff; }
+.qty__input{
+  width:88px; height:52px; text-align:center; font:inherit; font-size:1.125rem; font-weight:800;
+  background:var(--paper); color:var(--text); border:2px solid var(--line); border-radius:14px;
+}
+.btn--add{ width:100%; background:var(--crust); color:#fff; }
+.btn--add:hover{ background:var(--crust-dark); }
+
+/* ---------- ФОРМА: список выбранных позиций ---------- */
+.positions{ margin:24px 0 4px; }
+.positions__head{ margin:0 0 10px; font-size:1.125rem; font-weight:800; color:var(--choco); }
+.positions__empty{ margin:0; color:var(--muted); font-size:1.0625rem; }
+.positions__list{ list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+.pos{
+  display:block; padding:14px;
+  background:var(--paper); border:2px solid var(--line); border-radius:14px;
+}
+.pos__top{ display:flex; align-items:flex-start; gap:10px; margin-bottom:12px; }
+.pos__name{ flex:1; min-width:0; }
+.pos__product{ display:block; font-weight:700; color:var(--choco); }
+.pos__title{ display:block; color:var(--muted); font-size:1rem; }
+.pos__del{
+  flex:none; min-height:44px; padding:6px 12px; font:inherit; font-size:1rem;
+  background:transparent; color:#963225; border:2px solid #D39B90; border-radius:10px; cursor:pointer;
+}
+.pos__del:hover{ background:#F8E4E0; }
+.pos__bottom{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; }
+.pos__ctrl{ display:flex; align-items:center; gap:6px; }
+.pos__step{
+  width:48px; height:48px; font-size:1.4rem; line-height:1;
+  background:var(--card); color:var(--choco);
+  border:2px solid var(--line); border-radius:12px; cursor:pointer;
+}
+.pos__step:hover{ border-color:var(--crust); }
+.pos__input{
+  width:72px; height:48px; text-align:center; font:inherit; font-size:1.0625rem; font-weight:800;
+  background:var(--card); color:var(--text); border:2px solid var(--line); border-radius:12px;
+}
+.pos__unit{ color:var(--muted); font-size:1rem; }
+.pos__sum{ margin-left:auto; font-size:1.125rem; font-weight:800; color:var(--choco); white-space:nowrap; }
+.positions__total{ margin:16px 0 0; font-size:1.25rem; font-weight:800; color:var(--choco); }
+.positions__live{ margin:10px 0 0; min-height:1.4em; color:var(--crust-dark); font-size:1.0625rem; }
+
+/* ---------- СПИСОК ПОЗИЦИЙ НА СТРАНИЦЕ ЗАЯВОК ---------- */
+.pos-list{ list-style:none; margin:0; padding:0; display:grid; gap:4px; min-width:230px; }
+.pos-list li{ display:flex; flex-wrap:wrap; gap:4px 8px; align-items:baseline; }
+.pos-list__sku{
+  font-family:ui-monospace, Consolas, "Courier New", monospace;
+  font-size:.9375rem; color:var(--crust-dark);
+}
+.pos-list__title{ color:var(--muted); }
+.pos-list__qty{ font-weight:700; }
+.pos-list__sum{ margin-left:auto; white-space:nowrap; }
+
+/* ---------- ЭКРАНЫ ПОШИРЕ (планшет, компьютер) ---------- */
+@media (min-width:720px){
+  body{ font-size:1.1875rem; }
+  .section{ padding:72px 0; }
+  .steps{ grid-template-columns:repeat(3, 1fr); gap:20px; }
+  .step{ padding:20px; display:block; }
+  .step::before{ position:static; margin-bottom:14px; }
+  .messengers{ grid-template-columns:1fr 1fr; }
+  .form{ padding:32px; }
+  .picker{ grid-template-columns:2fr 1fr; align-items:end; }
+  .btn--add{ width:auto; padding-left:26px; padding-right:26px; }
+  .positions__list{ gap:12px; }
+  .pos{ padding:16px 18px; }
+  .pos__top{ margin-bottom:14px; }
+  .pos__sum{ margin-left:auto; }
+}
+
+@media (max-width:419px){
+  .btn--big{ width:100%; }
+  .wrap{ padding:0 16px; }
+}
+
+/* ---------- ЕСЛИ ЧЕЛОВЕК ПРОСИЛ БЕЗ ДВИЖЕНИЙ ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  *{ transition:none !important; animation:none !important; }
+}

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пекарня «Тёплый хлеб» — Казань, ул. Мира, 5</title>
+  <meta name="description" content="Печём хлеб и торты на заказ. Казань, ул. Мира, 5. Заказ по телефону и через форму на сайте.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ============ 1. ПЕРВЫЙ ЭКРАН ============ -->
+  <header class="hero" id="top">
+    <div class="wrap hero__inner">
+      <p class="hero__place" id="hero-city">Казань</p>
+      <h1 class="hero__brand" id="hero-brand">Тёплый хлеб</h1>
+      <p class="hero__tagline" id="hero-tagline">Печём хлеб и торты на заказ</p>
+      <div class="hero__actions">
+        <a class="btn btn--big" href="#order" id="hero-button">Заказать</a>
+        <a class="btn btn--ghost" href="tel:+78430000000" id="hero-phone">+7 (843) 000-00-00</a>
+      </div>
+      <p class="hero__note" id="hero-note"></p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ 2. ШЕСТЬ КАРТОЧЕК ТОВАРОВ ============ -->
+    <section class="section" id="menu">
+      <div class="wrap">
+        <h2 class="section__title" id="products-title">Что мы печём</h2>
+        <div class="cards" id="products"><!-- карточки рисует js/app.js --></div>
+        <p class="section__hint" id="products-hint"></p>
+      </div>
+    </section>
+
+    <!-- ============ 3. КАК ЗАКАЗАТЬ: ТРИ ШАГА ============ -->
+    <section class="section section--alt" id="how">
+      <div class="wrap">
+        <h2 class="section__title" id="steps-title">Как заказать</h2>
+        <ol class="steps" id="steps"><!-- шаги рисует js/app.js --></ol>
+      </div>
+    </section>
+
+    <!-- ============ 4. О НАС ============ -->
+    <section class="section" id="about">
+      <div class="wrap wrap--narrow">
+        <h2 class="section__title" id="about-title">О нас</h2>
+        <div class="about" id="about-text"><!-- три предложения рисует js/app.js --></div>
+      </div>
+    </section>
+
+    <!-- ============ 5. ЧАСЫ, АДРЕС, ТЕЛЕФОН, МЕССЕНДЖЕРЫ ============ -->
+    <section class="section section--alt" id="contacts">
+      <div class="wrap">
+        <h2 class="section__title" id="contacts-title">Часы работы и адрес</h2>
+        <div class="contacts">
+          <div class="contacts__box">
+            <h3 class="contacts__head">Часы работы</h3>
+            <ul class="hours" id="hours"></ul>
+          </div>
+          <div class="contacts__box">
+            <h3 class="contacts__head">Адрес и телефон</h3>
+            <p class="contacts__line">
+              <span class="contacts__key">Пекарня:</span>
+              <a class="link" id="contact-address" href="#">ул. Мира, 5, Казань</a>
+            </p>
+            <p class="contacts__line">
+              <span class="contacts__key">Телефон:</span>
+              <a class="link" id="contact-phone" href="tel:">+7 (843) 000-00-00</a>
+            </p>
+            <p class="contacts__messenger-title" id="messenger-title">Написать нам</p>
+            <div class="messengers">
+              <a class="btn btn--tg" id="btn-telegram" href="#" rel="noopener" target="_blank">Написать в Telegram</a>
+              <a class="btn btn--wa" id="btn-whatsapp" href="#" rel="noopener" target="_blank">Написать в WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6 и 7. ФОРМА ЗАЯВКИ + ГАЛОЧКА СОГЛАСИЯ ============ -->
+    <section class="section" id="order">
+      <div class="wrap wrap--narrow">
+        <h2 class="section__title" id="form-title">Оставить заявку</h2>
+
+        <!-- то, что показываем после отправки -->
+        <div class="success" id="success" role="status" aria-live="polite" hidden>
+          <p class="success__main" id="success-text">Спасибо, перезвоним в течение часа</p>
+          <p class="success__note" id="success-note"></p>
+          <a class="textlink" id="orders-page-link" href="zayavki.html">Посмотреть список заявок</a>
+          <button class="btn btn--ghost" type="button" id="again-button">Оставить ещё одну заявку</button>
+        </div>
+
+        <form class="form" id="order-form" novalidate>
+          <p class="form__subtitle" id="form-subtitle"></p>
+
+          <label class="field" for="f-name">
+            <span class="field__label" id="label-name">Имя</span>
+            <input class="field__input" id="f-name" name="name" type="text"
+                   autocomplete="name" inputmode="text" required>
+            <span class="field__error" id="err-name"></span>
+          </label>
+
+          <label class="field" for="f-phone">
+            <span class="field__label" id="label-phone">Телефон</span>
+            <input class="field__input" id="f-phone" name="phone" type="tel"
+                   autocomplete="tel" inputmode="tel" required>
+            <span class="field__error" id="err-phone"></span>
+          </label>
+
+          <!-- 6a. выбор позиции: SKU + количество -->
+          <div class="field">
+            <div class="picker">
+              <label class="picker__part" for="f-item">
+                <span class="field__label" id="label-item">Позиция (SKU)</span>
+                <select class="field__input" id="f-item" name="item" required>
+                  <option value="">— выберите —</option>
+                </select>
+              </label>
+              <label class="picker__part picker__part--qty" for="f-qty">
+                <span class="field__label" id="label-qty">Сколько</span>
+                <div class="qty">
+                  <button class="qty__btn" type="button" id="qty-minus" aria-label="Уменьшить количество">&minus;</button>
+                  <input class="qty__input" id="f-qty" name="qty" type="number"
+                         min="1" max="99" step="1" value="1" inputmode="numeric">
+                  <button class="qty__btn" type="button" id="qty-plus" aria-label="Увеличить количество">+</button>
+                </div>
+              </label>
+            </div>
+
+            <!-- это поле появляется, если выбран пункт «Другое» -->
+            <label class="field field--other" for="f-other" id="other-wrap" hidden>
+              <span class="field__label" id="label-other">Что нужно, если позиции нет в списке</span>
+              <input class="field__input" id="f-other" name="other" type="text">
+            </label>
+
+            <button class="btn btn--add" type="button" id="add-position">Добавить в заявку</button>
+            <span class="field__error" id="err-item"></span>
+          </div>
+
+          <!-- 6b. список выбранных позиций (рисует js/app.js) -->
+          <div class="positions">
+            <p class="positions__head" id="positions-title">Состав заявки</p>
+            <p class="positions__empty" id="positions-empty"></p>
+            <ul class="positions__list" id="positions-list"></ul>
+            <p class="positions__total" id="positions-total" hidden></p>
+            <p class="positions__live" id="add-note" role="status" aria-live="polite"></p>
+            <span class="field__error" id="err-positions"></span>
+          </div>
+
+          <label class="field" for="f-date">
+            <span class="field__label" id="label-date">На какую дату</span>
+            <input class="field__input" id="f-date" name="date" type="date" required>
+            <span class="field__error" id="err-date"></span>
+          </label>
+
+          <label class="consent" for="f-consent">
+            <input class="consent__box" id="f-consent" name="consent" type="checkbox">
+            <span class="consent__text" id="consent-label">Согласен на обработку моих данных</span>
+          </label>
+          <p class="consent__hint" id="consent-hint"></p>
+
+          <button class="btn btn--big btn--full" type="submit" id="submit-button" disabled>
+            Отправить заявку
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ ПОДВАЛ: РЕКВИЗИТЫ-ЗАГЛУШКА ============ -->
+  <footer class="footer">
+    <div class="wrap">
+      <p class="footer__req" id="requisites"></p>
+      <p class="footer__links">
+        <a class="textlink" id="orders-link" href="zayavki.html">Смотреть собранные заявки</a>
+        <a class="textlink" href="#top">Наверх</a>
+      </p>
+      <p class="footer__copy" id="copyright"></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">Для работы сайта нужно включить JavaScript в браузере.</p>
+  </noscript>
+
+  <!-- Обычные <script> (не type="module"): так сайт открывается и по
+       двойному щелчку с диска, без сервера и без установок. -->
+  <script src="js/data.js"></script>
+  <script src="js/pictures.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

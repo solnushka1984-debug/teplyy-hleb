@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявки — пекарня «Тёплый хлеб»</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <main class="section">
+    <div class="wrap">
+
+      <p class="admin__back"><a class="textlink" href="index.html">← На главную</a></p>
+      <h1 class="admin__title">Собранные заявки</h1>
+      <p class="admin__count" id="orders-count"></p>
+      <p class="admin__warning" id="storage-warning" hidden></p>
+
+      <div class="admin__actions">
+        <button class="btn btn--ghost" type="button" id="refresh-button">Обновить список</button>
+        <button class="btn btn--ghost" type="button" id="download-button">Скачать файл заявок</button>
+        <button class="btn btn--danger" type="button" id="clear-button">Очистить список</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table" id="orders-table">
+          <thead>
+            <tr>
+              <th>Дата заявки</th>
+              <th>Имя</th>
+              <th>Телефон</th>
+              <th>Позиции (SKU × количество)</th>
+              <th>Сумма</th>
+              <th>На какую дату</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="orders-body"></tbody>
+        </table>
+      </div>
+
+      <p class="admin__empty" id="orders-empty" hidden>
+        Пока заявок нет. Откройте <a class="textlink" href="index.html">главную</a> и отправьте пробную заявку.
+      </p>
+
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
